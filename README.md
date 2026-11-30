@@ -41,14 +41,6 @@ These come from [02_wiki_full_model.ipynb](wiki_notebooks/02_wiki_full_model.ipy
 > Career
 > Born in Lüneburg, Berlin, he began his career as a teacher at a middle school in Lüneburg. [...] At the age of 17, he became interested in mathematics. In his youth, he learned mathematics from his father.
 
-**Prompt: "Kerala is the"**
-
-> Kerala is the most popular district in Kerala. The district has an average literacy rate of 56%, higher than the national average of 59.5% [...]
->
-> Administration
->
-> Tirumbu District was created on 1 January 1857, [...]
-
 ### What the model learned, and what it didn't
 
 **It learned:**
