@@ -47,7 +47,7 @@ These come from [02_wiki_full_model.ipynb](wiki_notebooks/02_wiki_full_model.ipy
 
 - Grammatical English with correct punctuation, quotes, dates, and percentages.
 - How a Wikipedia article is laid out: a lead sentence, then section headings like *Career*, *Administration*, and *Municipal council*, matched to the topic. A person gets a *Career* section, and a place gets *Administration*.
-- Topic associations. Einstein leads to Germany, Berlin, and mathematics. Kerala leads to districts and literacy rates.
+- Topic associations. Einstein leads to Germany, Berlin, and mathematics.
 - Where an article ends. It stops at `<|endoftext|>`.
 
 **It didn't learn facts.** Most of the details are made up (Einstein was born in Ulm, not Lüneburg). It also repeats itself ("His father was Jewish. His father was Jewish.") and contradicts its own numbers ("56%, higher than [...] 59.5%"). This is normal for a model of this size and training budget. It has learned how Wikipedia *sounds*, but it can't store and recall Wikipedia's facts yet.
