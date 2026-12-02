@@ -22,6 +22,15 @@ The final model, `models/wiki_best.pth`, writes fluent text that reads like a Wi
 | Tokenizer | GPT-2 BPE (`tiktoken`), vocabulary of 50,257 |
 | Training data | `wikimedia/wikipedia` (`20231101.en`), streamed, with a budget of up to 600M tokens |
 | Hardware | Kaggle GPU (T4), with mixed precision |
+| Training steps | 73,000 (1,000 warmup, then cosine decay from 6e-4 to 6e-5) |
+| Loss | 10.99 → **3.787** validation loss (best at step 72,500), 3.63 train |
+| Validation perplexity | ~44 (it started at ~59,000, about the same as random guessing over 50,257 tokens) |
+
+### Training curve
+
+![Training and validation loss, with the learning-rate schedule](wiki_notebooks/loss_curve.png)
+
+Validation loss kept going down until the last step, and it stayed close to training loss (a gap of about 0.16), so the model didn't overfit. It was still improving when training ended, which means more steps would likely help. To redraw the chart from [data/wiki_model_log.json](data/wiki_model_log.json), run `uv run python wiki_notebooks/plot_training_log.py`.
 
 ### Sample outputs
 
@@ -190,7 +199,8 @@ The `models/` folder is git-ignored, so trained weights aren't in the repository
 my_llm/
 ├── data/
 │   ├── the-verdict.txt                 # Training text for notebooks/
-│   └── train.bin, val.bin              # Tokenized Wikipedia (uint16), created by wiki notebook 01
+│   ├── train.bin, val.bin              # Tokenized Wikipedia (uint16), created by wiki notebook 01
+│   └── wiki_model_log.json             # Loss and learning rate from the Kaggle run
 ├── notebooks/                          # Part 1: learning step by step
 │   ├── 01_sample_encoding.ipynb … 10_training_wiki_data.ipynb
 │   ├── previous_chapters.py            # Code collected from earlier notebooks
@@ -198,7 +208,9 @@ my_llm/
 ├── wiki_notebooks/                     # Part 2: pretraining on Wikipedia
 │   ├── llm_lib.py                      # GPT model, dataset, LR schedule, training loop, generation
 │   ├── 01_wiki_model_training.ipynb    # Data pipeline, tests, training (local or Kaggle)
-│   └── 02_wiki_full_model.ipynb        # Load the trained model and generate text
+│   ├── 02_wiki_full_model.ipynb        # Load the trained model and generate text
+│   ├── plot_training_log.py            # Draws loss_curve.png from data/wiki_model_log.json
+│   └── loss_curve.png
 ├── models/                             # Saved weights (git-ignored)
 ├── pyproject.toml / uv.lock            # Dependencies
 └── requirements.txt
